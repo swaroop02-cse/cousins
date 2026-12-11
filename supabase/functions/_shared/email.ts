@@ -1,5 +1,3 @@
-import nodemailer from "npm:nodemailer@6.9.16";
-
 interface SendEmailParams {
   to: string | string[];
   subject: string;
@@ -11,36 +9,6 @@ export async function sendBrandedEmail({ to, subject, html }: SendEmailParams): 
   provider: string;
   error?: string;
 }> {
-  const gmailUser = Deno.env.get("GMAIL_USER");
-  const gmailAppPassword = Deno.env.get("GMAIL_APP_PASSWORD");
-
-  if (gmailUser && gmailAppPassword) {
-    try {
-      const transporter = nodemailer.createTransport({
-        service: "gmail",
-        auth: {
-          user: gmailUser,
-          pass: gmailAppPassword.replace(/\s+/g, ""),
-        },
-      });
-
-      await transporter.sendMail({
-        from: `Cousins Forever ❤️ <${gmailUser}>`,
-        to: Array.isArray(to) ? to.join(", ") : to,
-        subject,
-        html,
-      });
-
-      return { sent: true, provider: "gmail" };
-    } catch (err) {
-      return {
-        sent: false,
-        provider: "gmail",
-        error: err instanceof Error ? err.message : "Gmail SMTP send failed",
-      };
-    }
-  }
-
   const apiKey = Deno.env.get("RESEND_API_KEY");
   const from = Deno.env.get("RESEND_FROM_EMAIL") || "Cousins Forever <onboarding@resend.dev>";
 
@@ -48,7 +16,7 @@ export async function sendBrandedEmail({ to, subject, html }: SendEmailParams): 
     return {
       sent: false,
       provider: "none",
-      error: "No email provider configured (set GMAIL_USER + GMAIL_APP_PASSWORD or RESEND_API_KEY).",
+      error: "RESEND_API_KEY is not configured in Supabase Edge Function secrets.",
     };
   }
 
