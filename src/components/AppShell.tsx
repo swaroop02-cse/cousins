@@ -100,19 +100,19 @@ export function AppShell({
 
   return (
     <div className="min-h-screen flex flex-col text-[var(--text-primary)] pb-24 lg:pb-8">
-      {/* Floating Pill Liquid Glass Navbar */}
+      {/* Floating Frosted Glass Navbar */}
       <div className="sticky top-3 z-40 px-3 sm:px-6 pointer-events-none">
-        <header className="pointer-events-auto max-w-7xl mx-auto glass-panel-medium rounded-full px-3.5 sm:px-5 h-14 flex items-center justify-between gap-3 transition-all">
+        <header className="pointer-events-auto max-w-7xl mx-auto glass-panel-medium rounded-full px-3.5 sm:px-5 h-14 flex items-center justify-between gap-2">
           <Link href="/home" className="flex items-center gap-2.5 shrink-0">
             <span className="w-8 h-8 rounded-full glass-btn-primary flex items-center justify-center">
-              <Camera className="w-4 h-4 text-white" />
+              <Camera className="w-4 h-4" />
             </span>
-            <span className="font-semibold text-sm sm:text-base tracking-tight">
-              COUSINS FOREVER ❤️
+            <span className="font-bold text-sm sm:text-base tracking-tight whitespace-nowrap">
+              COUSINS FOREVER <span className="text-[var(--coral)]">❤️</span>
             </span>
           </Link>
 
-          {/* Desktop Floating Nav Pills */}
+          {/* Center Floating Nav Pills */}
           <nav className="hidden lg:flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -121,10 +121,10 @@ export function AppShell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition-all ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap ${
                     active
-                      ? "bg-[var(--accent)]/15 text-[var(--accent)] border border-[var(--accent)]/30 shadow-xs"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/40 dark:hover:bg-white/10"
+                      ? "bg-[var(--accent)] text-white dark:text-[#10182D] shadow-sm"
+                      : "text-[var(--text-primary)]/80 hover:text-[var(--accent)] hover:bg-white/60 dark:hover:bg-white/10"
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -135,14 +135,14 @@ export function AppShell({
           </nav>
 
           {/* Right Glass Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={handleUploadClick}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-btn-primary text-xs font-semibold cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-btn-primary text-xs font-semibold cursor-pointer whitespace-nowrap"
             >
               <Upload className="w-3.5 h-3.5" />
-              <span>Upload</span>
+              <span>Upload Photos</span>
             </button>
 
             <Link
@@ -152,7 +152,7 @@ export function AppShell({
             >
               <Bell className="w-4 h-4" />
               {unreadCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[var(--accent)] text-white text-[10px] font-bold flex items-center justify-center shadow">
+                <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[var(--coral)] text-white text-[10px] font-bold flex items-center justify-center shadow">
                   {unreadCount > 99 ? "99+" : unreadCount}
                 </span>
               )}
