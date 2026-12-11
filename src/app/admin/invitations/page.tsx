@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Ban, Copy, MailPlus, RefreshCw, Send } from "lucide-react";
+import { Ban, Copy, Mail, MailPlus, RefreshCw, Send } from "lucide-react";
 import { AdminShell } from "@/components/AdminShell";
 import { createClient } from "@/lib/supabase/client";
 import type { MemberRole } from "@/types/database";
@@ -141,12 +141,12 @@ export default function AdminInvitationsPage() {
             <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] p-4 text-sm space-y-2">
               <p>{resultMsg}</p>
               {generatedUrl && (
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <input
                     type="text"
                     readOnly
                     value={generatedUrl}
-                    className="flex-1 px-3 py-1.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-secondary)] text-xs font-mono"
+                    className="flex-1 min-w-[220px] px-3 py-1.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-secondary)] text-xs font-mono"
                   />
                   <button
                     type="button"
@@ -155,6 +155,12 @@ export default function AdminInvitationsPage() {
                   >
                     <Copy className="w-3.5 h-3.5" /> Copy
                   </button>
+                  <a
+                    href={`mailto:?subject=${encodeURIComponent("You're invited to Cousins Forever ❤️")}&body=${encodeURIComponent(`Hi! Join our private family photography gallery using this personal single-use link:\n\n${generatedUrl}`)}`}
+                    className="px-3 py-1.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-secondary)] text-xs font-semibold inline-flex items-center gap-1"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-[var(--accent)]" /> Open in Mail
+                  </a>
                 </div>
               )}
             </div>
