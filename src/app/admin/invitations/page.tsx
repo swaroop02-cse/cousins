@@ -69,7 +69,16 @@ export default function AdminInvitationsPage() {
 
     setSending(false);
     if (error || data?.error) {
-      setResultMsg(data?.error || error?.message || "Failed to create invitation.");
+      let msg = data?.error || error?.message || "Failed to create invitation.";
+      if (error && "context" in error && error.context instanceof Response) {
+        try {
+          const errBody = await error.context.json();
+          if (errBody?.error) msg = errBody.error;
+        } catch {
+          // keep fallback message
+        }
+      }
+      setResultMsg(msg);
       return;
     }
 
