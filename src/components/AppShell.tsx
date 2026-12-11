@@ -184,7 +184,7 @@ export function AppShell({
                   href={item.href}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap ${
                     active
-                      ? "bg-[var(--accent)] text-white dark:text-[#10182D] shadow-sm"
+                      ? "bg-[var(--accent)] text-white dark:text-[#121212] shadow-sm"
                       : "text-[var(--text-primary)]/80 hover:text-[var(--accent)] hover:bg-white/60 dark:hover:bg-white/10"
                   }`}
                 >

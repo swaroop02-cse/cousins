@@ -1,42 +1,47 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-primary: #F5F7FB;
-  --bg-secondary: #EDF2FA;
+  /* Light Mode — Warm Heirloom */
+  --bg-primary: #F7F1E8;
+  --bg-secondary: #EFE6D9;
   --bg-surface: #FFFFFF;
   --glass-bg: rgba(255, 255, 255, 0.72);
   --glass-bg-medium: rgba(255, 255, 255, 0.80);
   --glass-bg-strong: rgba(255, 255, 255, 0.90);
-  --glass-border: rgba(255, 255, 255, 0.85);
-  --glass-shadow: 0 10px 30px -10px rgba(23, 37, 84, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --text-primary: #172554;
-  --text-secondary: #68738A;
-  --accent: #315FEA;
-  --accent-secondary: #F4C95D;
-  --coral: #FF6B6B;
-  --mint: #B7E4D4;
-  --soft-pink: #FFE8E8;
-  --border-color: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.88);
+  --glass-shadow: 0 12px 30px -10px rgba(59, 42, 32, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --photo-shadow: 0 14px 28px -10px rgba(59, 42, 32, 0.16), 0 4px 10px -4px rgba(59, 42, 32, 0.08);
+  --text-primary: #3B2A20;
+  --text-secondary: #76675C;
+  --accent: #B5573A;
+  --accent-secondary: #D9A76C;
+  --coral: #B5573A;
+  --mint: #6B8F71;
+  --soft-pink: rgba(217, 167, 108, 0.22);
+  --border-color: rgba(255, 255, 255, 0.88);
 }
 
 .dark {
-  --bg-primary: #10182D;
-  --bg-secondary: #162240;
-  --bg-surface: #192541;
-  --glass-bg: rgba(25, 37, 65, 0.78);
-  --glass-bg-medium: rgba(25, 37, 65, 0.85);
-  --glass-bg-strong: rgba(25, 37, 65, 0.94);
+  /* Dark Mode — Dark Lightbox */
+  --bg-primary: #121212;
+  --bg-secondary: #1C1C1C;
+  --bg-surface: #1C1C1C;
+  --glass-bg: rgba(30, 30, 30, 0.78);
+  --glass-bg-medium: rgba(30, 30, 30, 0.86);
+  --glass-bg-strong: rgba(28, 28, 28, 0.94);
   --glass-border: rgba(255, 255, 255, 0.10);
-  --glass-shadow: 0 14px 36px -12px rgba(5, 10, 24, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --text-primary: #F5F7FB;
-  --text-secondary: #B2BCD0;
-  --accent: #7190FF;
-  --accent-secondary: #F4C95D;
-  --coral: #FF8585;
-  --mint: #9ADFC5;
-  --soft-pink: rgba(255, 133, 133, 0.16);
+  --glass-shadow: 0 16px 38px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --photo-shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.65);
+  --text-primary: #F5F0E8;
+  --text-secondary: #B8AEA2;
+  --accent: #D4A853;
+  --accent-secondary: #D4A853;
+  --coral: #D4A853;
+  --mint: #8FB996;
+  --soft-pink: rgba(212, 168, 83, 0.16);
   --border-color: rgba(255, 255, 255, 0.10);
 }
 
@@ -49,8 +54,8 @@
   --color-coral: var(--coral);
   --color-mint: var(--mint);
   --color-soft-pink: var(--soft-pink);
-  --font-sans: "Manrope", "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
 }
 
 html {
@@ -59,11 +64,12 @@ html {
 }
 
 body {
+  font-family: var(--font-sans);
   background-color: var(--bg-primary);
   background-image:
-    radial-gradient(at 8% 8%, rgba(49, 95, 234, 0.09) 0px, transparent 46%),
-    radial-gradient(at 92% 14%, rgba(183, 228, 212, 0.28) 0px, transparent 44%),
-    radial-gradient(at 50% 92%, rgba(49, 95, 234, 0.05) 0px, transparent 50%);
+    radial-gradient(at 10% 8%, rgba(217, 167, 108, 0.16) 0px, transparent 48%),
+    radial-gradient(at 90% 14%, rgba(181, 87, 58, 0.08) 0px, transparent 46%),
+    radial-gradient(at 50% 92%, rgba(239, 230, 217, 0.65) 0px, transparent 52%);
   background-attachment: fixed;
   color: var(--text-primary);
   overflow-x: hidden;
@@ -72,34 +78,41 @@ body {
 
 .dark body {
   background-image:
-    radial-gradient(at 10% 10%, rgba(113, 144, 255, 0.14) 0px, transparent 48%),
-    radial-gradient(at 90% 14%, rgba(154, 223, 197, 0.10) 0px, transparent 45%),
-    radial-gradient(at 50% 90%, rgba(49, 95, 234, 0.08) 0px, transparent 50%);
+    radial-gradient(at 12% 10%, rgba(212, 168, 83, 0.08) 0px, transparent 48%),
+    radial-gradient(at 88% 15%, rgba(28, 28, 28, 0.5) 0px, transparent 45%);
 }
 
-/* Refined Frosted Glass Surfaces */
+h1, h2, h3, .font-heading {
+  font-family: var(--font-serif);
+}
+
+/* Refined Glassmorphism */
 .glass-panel {
   background: var(--glass-bg);
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
 }
 
 .glass-panel-medium {
   background: var(--glass-bg-medium);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
 }
 
 .glass-panel-strong {
   background: var(--glass-bg-strong);
-  backdrop-filter: blur(24px) saturate(170%);
-  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
+}
+
+.photo-paper-shadow {
+  box-shadow: var(--photo-shadow);
 }
 
 .glass-input {
@@ -111,31 +124,35 @@ body {
 }
 
 .dark .glass-input {
-  background: rgba(16, 24, 45, 0.72);
+  background: rgba(28, 28, 28, 0.80);
 }
 
 .glass-input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(49, 95, 234, 0.18);
+  box-shadow: 0 0 0 3px rgba(181, 87, 58, 0.18);
+}
+
+.dark .glass-input:focus {
+  box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.22);
 }
 
 .glass-btn-primary {
-  background: #315FEA;
+  background: #B5573A;
   color: #FFFFFF;
-  box-shadow: 0 8px 20px -6px rgba(49, 95, 234, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  box-shadow: 0 8px 20px -6px rgba(181, 87, 58, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .dark .glass-btn-primary {
-  background: #7190FF;
-  color: #10182D;
-  box-shadow: 0 8px 20px -6px rgba(113, 144, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  background: #D4A853;
+  color: #121212;
+  box-shadow: 0 8px 20px -6px rgba(212, 168, 83, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .glass-btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 12px 24px -6px rgba(49, 95, 234, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  filter: brightness(1.04);
 }
 
 @keyframes fadeSlideUp {

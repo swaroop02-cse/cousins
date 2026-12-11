@@ -162,11 +162,11 @@ export default function HomePage() {
             {/* Left Column */}
             <div className="lg:col-span-6 space-y-4">
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel text-[11px] font-bold tracking-wider uppercase text-[var(--text-primary)]">
-                <span className="w-2 h-2 rounded-full bg-[#10B981]" />
+                <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
                 YOUR PRIVATE FAMILY ARCHIVE
               </span>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight leading-[1.12]">
+              <h1 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.12]">
                 <span className="text-[var(--accent)]">OUR MEMORIES.</span>{" "}
                 <span className="text-[var(--text-primary)]">OUR PEOPLE.</span>{" "}
                 <span className="text-[var(--accent)]">OUR FOREVER.</span>
@@ -203,7 +203,7 @@ export default function HomePage() {
                     onClick={() => setActivePhoto(heroPrimary)}
                     className={`${
                       heroSecondary.length > 0 ? "col-span-7" : "col-span-12"
-                    } relative rounded-2xl overflow-hidden glass-panel cursor-pointer group aspect-[4/3] sm:aspect-[5/4]`}
+                    } relative rounded-2xl overflow-hidden glass-panel photo-paper-shadow cursor-pointer group aspect-[4/3] sm:aspect-[5/4]`}
                   >
                     <SignedImage
                       storagePath={heroPrimary.thumbnail_path || heroPrimary.storage_path}
@@ -222,7 +222,7 @@ export default function HomePage() {
                         <div
                           key={p.id}
                           onClick={() => setActivePhoto(p)}
-                          className="relative rounded-2xl overflow-hidden glass-panel cursor-pointer group aspect-[4/3]"
+                          className="relative rounded-2xl overflow-hidden glass-panel photo-paper-shadow cursor-pointer group aspect-[4/3]"
                         >
                           <SignedImage
                             storagePath={p.thumbnail_path || p.storage_path}
@@ -263,41 +263,41 @@ export default function HomePage() {
         {/* Compact Frosted-Glass Statistics */}
         <section className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
           <div className="rounded-2xl glass-panel px-4 py-3.5 flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-[#315FEA]/12 text-[var(--accent)] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[var(--accent)]/12 text-[var(--accent)] flex items-center justify-center shrink-0">
               <Images className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xl font-extrabold leading-tight">{loading ? "—" : stats.photos}</div>
+              <div className="font-serif text-xl font-bold leading-tight">{loading ? "—" : stats.photos}</div>
               <div className="text-xs text-[var(--text-secondary)]">Total Photos</div>
             </div>
           </div>
 
           <div className="rounded-2xl glass-panel px-4 py-3.5 flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-[#F4C95D]/25 text-[#B78917] dark:text-[#F4C95D] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[var(--accent-secondary)]/25 text-[#8A6128] dark:text-[var(--accent-secondary)] flex items-center justify-center shrink-0">
               <FolderHeart className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xl font-extrabold leading-tight">{loading ? "—" : stats.albums}</div>
+              <div className="font-serif text-xl font-bold leading-tight">{loading ? "—" : stats.albums}</div>
               <div className="text-xs text-[var(--text-secondary)]">Total Albums</div>
             </div>
           </div>
 
           <div className="rounded-2xl glass-panel px-4 py-3.5 flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-[var(--mint)]/45 text-[#136F52] dark:text-[var(--mint)] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[var(--mint)]/20 text-[var(--mint)] flex items-center justify-center shrink-0">
               <Users className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xl font-extrabold leading-tight">{loading ? "—" : stats.cousins}</div>
+              <div className="font-serif text-xl font-bold leading-tight">{loading ? "—" : stats.cousins}</div>
               <div className="text-xs text-[var(--text-secondary)]">Total Cousins</div>
             </div>
           </div>
 
           <div className="rounded-2xl glass-panel px-4 py-3.5 flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-[var(--coral)]/15 text-[var(--coral)] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[var(--accent)]/15 text-[var(--accent)] flex items-center justify-center shrink-0">
               <Heart className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xl font-extrabold leading-tight">{loading ? "—" : stats.favorites}</div>
+              <div className="font-serif text-xl font-bold leading-tight">{loading ? "—" : stats.favorites}</div>
               <div className="text-xs text-[var(--text-secondary)]">Favorite Memories</div>
             </div>
           </div>
@@ -335,7 +335,7 @@ export default function HomePage() {
                 <div
                   key={p.id}
                   onClick={() => setActivePhoto(p)}
-                  className="group relative rounded-2xl overflow-hidden glass-panel cursor-pointer hover:-translate-y-0.5 transition-all"
+                  className="group relative rounded-2xl overflow-hidden glass-panel photo-paper-shadow cursor-pointer hover:-translate-y-0.5 transition-all"
                 >
                   <div className="aspect-[4/3] overflow-hidden">
                     <SignedImage
@@ -386,7 +386,7 @@ export default function HomePage() {
               <Link
                 key={alb.id}
                 href={`/albums/${alb.id}`}
-                className="group rounded-2xl overflow-hidden glass-panel hover:-translate-y-0.5 transition-all flex flex-col"
+                className="group rounded-2xl overflow-hidden glass-panel photo-paper-shadow hover:-translate-y-0.5 transition-all flex flex-col"
               >
                 <div className="aspect-[16/9] overflow-hidden bg-[var(--bg-secondary)] relative">
                   {alb.coverPath ? (
@@ -396,7 +396,7 @@ export default function HomePage() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#315FEA]/10 to-[#B7E4D4]/25">
+                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#D9A76C]/20 to-[#B5573A]/15">
                       <FolderHeart className="w-8 h-8 text-[var(--accent)]/60" />
                     </div>
                   )}
