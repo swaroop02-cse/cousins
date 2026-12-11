@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Bell,
   Camera,
@@ -14,6 +14,7 @@ import {
   Images,
   LogOut,
   Moon,
+  Pencil,
   Plus,
   Settings,
   Shield,
@@ -49,6 +50,8 @@ export function AppShell({
   const [profile, setProfile] = useState<Profile | null>(null);
   const [unreadCount, setUnreadCount] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [logoPath, setLogoPath] = useState<string | null>(null);
+  const logoInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const supabase = createClient();
@@ -60,18 +63,21 @@ export function AppShell({
       } = await supabase.auth.getUser();
       if (!user || !mounted) return;
 
-      const [{ data: prof }, { count }] = await Promise.all([
+      const [{ data: prof }, { count }, { data: branding }] = await Promise.all([
         supabase.from("profiles").select("*").eq("id", user.id).single(),
         supabase
           .from("notifications")
           .select("id", { count: "exact", head: true })
           .eq("recipient_id", user.id)
           .is("read_at", null),
+        supabase.from("app_settings").select("value").eq("key", "site_branding").maybeSingle(),
       ]);
 
       if (mounted) {
         if (prof) setProfile(prof as Profile);
         setUnreadCount(count ?? 0);
+        const path = (branding?.value as { logoPath?: string } | null)?.logoPath || null;
+        setLogoPath(path);
       }
     }
 
@@ -96,6 +102,28 @@ export function AppShell({
     }
   };
 
+  const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !profile) return;
+    const supabase = createClient();
+    const ext = file.name.split(".").pop()?.toLowerCase() || "png";
+    const path = `branding/site-logo-${Date.now()}.${ext}`;
+    const { error } = await supabase.storage
+      .from("cousins-gallery")
+      .upload(path, file, { contentType: file.type || "image/png", upsert: true });
+
+    if (!error) {
+      await supabase.from("app_settings").upsert({
+        key: "site_branding",
+        value: { logoPath: path },
+        updated_by: profile.id,
+        updated_at: new Date().toISOString(),
+      });
+      setLogoPath(path);
+    }
+    e.target.value = "";
+  };
+
   const isAdmin = profile && ["admin", "super_admin"].includes(profile.role);
 
   return (
@@ -103,14 +131,47 @@ export function AppShell({
       {/* Floating Frosted Glass Navbar */}
       <div className="sticky top-3 z-40 px-3 sm:px-6 pointer-events-none">
         <header className="pointer-events-auto max-w-7xl mx-auto glass-panel-medium rounded-full px-3.5 sm:px-5 h-14 flex items-center justify-between gap-2">
-          <Link href="/home" className="flex items-center gap-2.5 shrink-0">
-            <span className="w-8 h-8 rounded-full glass-btn-primary flex items-center justify-center">
-              <Camera className="w-4 h-4" />
-            </span>
-            <span className="font-bold text-sm sm:text-base tracking-tight whitespace-nowrap">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div className="relative group">
+              <Link
+                href="/home"
+                className="w-9 h-9 rounded-full overflow-hidden glass-btn-primary flex items-center justify-center block"
+              >
+                {logoPath ? (
+                  <SignedImage
+                    storagePath={logoPath}
+                    alt="Cousins Forever Logo"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <Camera className="w-4 h-4" />
+                )}
+              </Link>
+              {isAdmin && (
+                <>
+                  <input
+                    ref={logoInputRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={handleLogoUpload}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => logoInputRef.current?.click()}
+                    title="Change site logo picture"
+                    aria-label="Change site logo picture"
+                    className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[var(--bg-surface)] border border-[var(--glass-border)] text-[var(--accent)] shadow flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                  >
+                    <Pencil className="w-2.5 h-2.5" />
+                  </button>
+                </>
+              )}
+            </div>
+            <Link href="/home" className="font-bold text-sm sm:text-base tracking-tight whitespace-nowrap">
               COUSINS FOREVER <span className="text-[var(--coral)]">❤️</span>
-            </span>
-          </Link>
+            </Link>
+          </div>
 
           {/* Center Floating Nav Pills */}
           <nav className="hidden lg:flex items-center gap-1">
